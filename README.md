@@ -25,16 +25,3 @@
    docker compose up -d
    ```
 3. افتح المتصفح على `http://localhost:8070`
-4. قم بتفعيل الوحدة `Candle Shop` من قائمة التطبيقات في Odoo.
-
-## جاهزية للرفع إلى GitHub
-- تم إنشاء ملف `.gitignore` لتجاهل ملفات التخزين المؤقت وملفات بيئة التطوير.
-- المشروع لم يكن يحتوي على مستودع Git، لذلك تم تهيئته محليًا.
-
-## ملاحظة مهمة
-إذا كنت تريد ربط هذا المشروع بمستودع GitHub، يمكنك تنفيذ:
-```powershell
-cd "C:\Users\PC\Desktop\odooL\MyFirstProgect"
-git remote add origin <REMOTE_URL>
-git push -u origin main
-```
