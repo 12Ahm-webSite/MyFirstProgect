@@ -1,0 +1,179 @@
+<odoo>
+
+    <record id="view_raw_material_form" model="ir.ui.view">
+        <field name="name">candle.raw.material.form</field>
+        <field name="model">candle.raw.material</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="unit_of_measure"/>
+                        <field name="cost_per_unit"/>
+                        <field name="quantity_in_stock"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_raw_material_list" model="ir.ui.view">
+        <field name="name">candle.raw.material.list</field>
+        <field name="model">candle.raw.material</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="unit_of_measure"/>
+                <field name="cost_per_unit"/>
+                <field name="quantity_in_stock"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_raw_material" model="ir.actions.act_window">
+        <field name="name">Raw Materials</field>
+        <field name="res_model">candle.raw.material</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_production_batch_form" model="ir.ui.view">
+        <field name="name">candle.production.batch.form</field>
+        <field name="model">candle.production.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="candle_id" readonly="context.get('default_candle_id') and True or False"/>
+                        <field name="quantity_produced"/>
+                        <field name="production_date"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_production_batch_list" model="ir.ui.view">
+        <field name="name">candle.production.batch.list</field>
+        <field name="model">candle.production.batch</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="candle_id"/>
+                <field name="quantity_produced"/>
+                <field name="production_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_production_batch" model="ir.actions.act_window">
+        <field name="name">Produce Batch</field>
+        <field name="res_model">candle.production.batch</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_production_batch_history" model="ir.actions.act_window">
+        <field name="name">Production History</field>
+        <field name="res_model">candle.production.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_candle_product_form" model="ir.ui.view">
+        <field name="name">candle.product.form</field>
+        <field name="model">candle.product</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="%(action_production_batch)d"
+                            string="Produce Batch"
+                            type="action"
+                            class="btn-primary"
+                            context="{'default_candle_id': id}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="scent"/>
+                        <field name="total_cost"/>
+                        <field name="sale_product_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Recipe">
+                            <field name="recipe_line_ids">
+                                <tree editable="bottom">
+                                    <field name="material_id"/>
+                                    <field name="quantity_needed"/>
+                                    <field name="subtotal"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_candle_product_list" model="ir.ui.view">
+        <field name="name">candle.product.list</field>
+        <field name="model">candle.product</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="scent"/>
+                <field name="total_cost"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_candle_product_kanban" model="ir.ui.view">
+        <field name="name">candle.product.kanban</field>
+        <field name="model">candle.product</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="scent"/>
+                <field name="total_cost"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <strong><field name="name"/></strong>
+                            </div>
+                            <div>
+                                <field name="scent"/>
+                            </div>
+                            <div>
+                                <strong>Cost: </strong><field name="total_cost"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_candle_product" model="ir.actions.act_window">
+        <field name="name">Candles</field>
+        <field name="res_model">candle.product</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <menuitem id="menu_candle_root" name="Candle Shop"/>
+
+    <menuitem id="menu_raw_material"
+              name="Raw Materials"
+              parent="menu_candle_root"
+              action="action_raw_material"/>
+
+    <menuitem id="menu_candle_product"
+              name="Candles"
+              parent="menu_candle_root"
+              action="action_candle_product"
+              sequence="1"/>
+
+    <menuitem id="menu_production_history"
+              name="Production History"
+              parent="menu_candle_root"
+              action="action_production_batch_history"
+              sequence="2"/>
+
+</odoo>
